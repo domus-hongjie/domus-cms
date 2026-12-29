@@ -9676,7 +9676,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@strapi/plugin-cloud@workspace:packages/plugins/cloud":
+"@strapi/plugin-cloud@workspace:*, @strapi/plugin-cloud@workspace:packages/plugins/cloud":
   version: 0.0.0-use.local
   resolution: "@strapi/plugin-cloud@workspace:packages/plugins/cloud"
   dependencies:
@@ -11919,6 +11919,13 @@ __metadata:
   version: 2.0.6
   resolution: "@types/statuses@npm:2.0.6"
   checksum: 10c0/dd88c220b0e2c6315686289525fd61472d2204d2e4bef4941acfb76bda01d3066f749ac74782aab5b537a45314fcd7d6261eefa40b6ec872691f5803adaa608d
+  languageName: node
+  linkType: hard
+
+"@types/stylis@npm:4.2.7":
+  version: 4.2.7
+  resolution: "@types/stylis@npm:4.2.7"
+  checksum: 10c0/01a9679addb3f63951a9c09729564e2205581f2db40875a28b25cc461efc52ba17a711cc50cdb5e7d3a67c5f2cd60580e078c8a69b8df7b67699d89060d2a977
   languageName: node
   linkType: hard
 
@@ -15900,6 +15907,26 @@ __metadata:
   checksum: 10c0/5c61504ed2f7ecb45b5f095926dcc0df1fd1115874269707b7c1adf72a12d30a94b6a8a3d5696822b7e0aa8e85e1da1322b0d86d1f7f7050ad486403cd5a1d81
   languageName: node
   linkType: hard
+
+"domus-cms@workspace:examples/domus-cms":
+  version: 0.0.0-use.local
+  resolution: "domus-cms@workspace:examples/domus-cms"
+  dependencies:
+    "@strapi/database": "workspace:*"
+    "@strapi/plugin-cloud": "workspace:*"
+    "@strapi/plugin-users-permissions": "workspace:*"
+    "@strapi/strapi": "workspace:*"
+    "@types/node": "npm:^22"
+    "@types/react": "npm:^18"
+    "@types/react-dom": "npm:^18"
+    pg: "npm:^8.23.1"
+    react: "npm:^18.0.0"
+    react-dom: "npm:^18.0.0"
+    react-router-dom: "npm:^6.30.3"
+    styled-components: "npm:^6.0.0"
+    typescript: "npm:^5"
+  languageName: unknown
+  linkType: soft
 
 "domutils@npm:^2.5.2, domutils@npm:^2.8.0":
   version: 2.8.0
@@ -24350,7 +24377,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pg@npm:8.23.1":
+"pg@npm:8.23.1, pg@npm:^8.23.1":
   version: 8.23.1
   resolution: "pg@npm:8.23.1"
   dependencies:
@@ -25219,7 +25246,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-router-dom@npm:6.30.6, react-router-dom@npm:^6.30.6":
+"react-router-dom@npm:6.30.6, react-router-dom@npm:^6.30.3, react-router-dom@npm:^6.30.6":
   version: 6.30.6
   resolution: "react-router-dom@npm:6.30.6"
   dependencies:
@@ -27414,6 +27441,31 @@ __metadata:
     react-native:
       optional: true
   checksum: 10c0/33b43f55be02cecc4dd1904f0f4397c8a9f245ee67cd12893c9117651048a442555b527fdd25b4db8a0365701713cb0e91b09df16a4d46e175e3990041b45099
+  languageName: node
+  linkType: hard
+
+"styled-components@npm:^6.0.0":
+  version: 6.7.0
+  resolution: "styled-components@npm:6.7.0"
+  dependencies:
+    "@emotion/is-prop-valid": "npm:1.4.0"
+    "@types/stylis": "npm:4.2.7"
+    css-to-react-native: "npm:3.2.0"
+    csstype: "npm:3.2.3"
+    stylis: "npm:4.3.6"
+  peerDependencies:
+    css-to-react-native: ">= 3.2.0"
+    react: ">= 16.8.0"
+    react-dom: ">= 16.8.0"
+    react-native: ">= 0.68.0"
+  peerDependenciesMeta:
+    css-to-react-native:
+      optional: true
+    react-dom:
+      optional: true
+    react-native:
+      optional: true
+  checksum: 10c0/31b2036002d139068d5a71f9229608cf90579ca0da802153048c8c96c38f2dcf2f05e15d27539e02b150d58ba7c1fa9834a8275ccbfd6157b17a8a13571b67f1
   languageName: node
   linkType: hard
 

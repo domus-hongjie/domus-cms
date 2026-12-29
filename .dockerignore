@@ -1,0 +1,8 @@
+node_modules
+examples/domus-cms/node_modules
+examples/domus-cms/dist
+examples/domus-cms/.tmp
+examples/domus-cms/.env
+.git
+.git/**
+*.log
