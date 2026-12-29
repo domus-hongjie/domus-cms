@@ -1,33 +1,39 @@
 name: domus-cms
 services:
   cms:
-    image: domus-cms:1.0.4
+    image: domus-cms:1.0.7
     restart: unless-stopped
     ports:
-      - "0.0.0.0:18080:1337"
+      - '0.0.0.0:18080:1337'
     environment:
-      HOST: "0.0.0.0"
-      PORT: "1337"
-      APP_KEYS: "${APP_KEYS:?APP_KEYS is required}"
-      API_TOKEN_SALT: "${API_TOKEN_SALT:?API_TOKEN_SALT is required}"
-      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET:?ADMIN_JWT_SECRET is required}"
-      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET is required}"
-      TRANSFER_TOKEN_SALT: "${TRANSFER_TOKEN_SALT:?TRANSFER_TOKEN_SALT is required}"
-      ENCRYPTION_KEY: "${ENCRYPTION_KEY:?ENCRYPTION_KEY is required}"
-      DATABASE_CLIENT: "postgres"
-      DATABASE_HOST: "postgres"
-      DATABASE_PORT: "5432"
-      DATABASE_NAME: "domus_cms"
-      DATABASE_USERNAME: "${DATABASE_USERNAME:-domus_pg_admin}"
-      DATABASE_PASSWORD: "${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}"
-      DATABASE_SSL: "false"
-      DATABASE_SCHEMA: "public"
-      DATABASE_POOL_MIN: "2"
-      DATABASE_POOL_MAX: "10"
+      HOST: '0.0.0.0'
+      PORT: '1337'
+      APP_KEYS: '${APP_KEYS:?APP_KEYS is required}'
+      API_TOKEN_SALT: '${API_TOKEN_SALT:?API_TOKEN_SALT is required}'
+      ADMIN_JWT_SECRET: '${ADMIN_JWT_SECRET:?ADMIN_JWT_SECRET is required}'
+      JWT_SECRET: '${JWT_SECRET:?JWT_SECRET is required}'
+      TRANSFER_TOKEN_SALT: '${TRANSFER_TOKEN_SALT:?TRANSFER_TOKEN_SALT is required}'
+      ENCRYPTION_KEY: '${ENCRYPTION_KEY:?ENCRYPTION_KEY is required}'
+      DATABASE_CLIENT: 'postgres'
+      DATABASE_HOST: 'postgres'
+      DATABASE_PORT: '5432'
+      DATABASE_NAME: 'domus_cms'
+      DATABASE_USERNAME: '${DATABASE_USERNAME:-domus_pg_admin}'
+      DATABASE_PASSWORD: '${DATABASE_PASSWORD:?DATABASE_PASSWORD is required}'
+      DATABASE_SSL: 'false'
+      DATABASE_SCHEMA: 'public'
+      DATABASE_POOL_MIN: '2'
+      DATABASE_POOL_MAX: '10'
     networks:
       - domus-auth
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
       interval: 30s
       timeout: 5s
       retries: 5
@@ -35,5 +41,3 @@ networks:
   domus-auth:
     external: true
     name: domus-auth_default
-
-
